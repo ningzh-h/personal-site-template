@@ -106,6 +106,8 @@ tests/e2e/                # Playwright 冒烟测试
 | `npm run screenshots` | 截图到 `docs/screenshots/`（需先启动 dev） |
 | `npm run import:note -- <源文件> <slug> --dry-run` | 导入旧笔记（先预览） |
 
+> Playwright 相关命令（`test:e2e`、PDF 导出、截图）默认使用自带的 Chromium，首次运行前执行 `npx playwright install chromium`；也可以用 `PLAYWRIGHT_CHANNEL` / `PW_CHANNEL` 指定系统浏览器。
+
 ## 部署到 GitHub Pages
 
 仓库里已经包含 `.github/workflows/deploy.yml`：
