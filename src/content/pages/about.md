@@ -19,7 +19,7 @@ description: 这个模板包含什么、怎么开始写。
 1. 改 `src/site.config.ts` 的名字、头像和社交链接；
 2. 改 `src/content/pages/home.md` 和 `about.md`；
 3. 在 `src/content/blog/` 写第一篇文章；
-4. 运行 `npm run dev`，或 Windows 下双击 `start.bat`。
+4. 运行 `npm run dev`，或运行 `./start.sh`。
 
 ## 内容目录
 

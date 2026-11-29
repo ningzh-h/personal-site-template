@@ -12,7 +12,7 @@
 - **笔记**：任意层级目录、可展开侧边栏、右侧本页 H2/H3 目录、打印 / PDF 导出
 - **书影音**：分类介绍、文件夹分组、卡片视图 / 书籍视图
 - **卡片**：短文本集合，支持子目录
-- **首页 / 关于**：正文在 `src/content/pages/`，昵称和头像在 `src/site.config.ts`
+- **首页 / 关于**：正文在 `src/content/pages/`，首页支持可选照片墙，昵称和头像在 `src/site.config.ts`
 - **Markdown**：表格、任务列表、脚注、KaTeX 公式、`==高亮==`、`||剧透||`、`:::toggle[标题]` 折叠块、相对 `.md` 链接
 - **全站**：搜索、暗色模式、颜色主题、RSS、sitemap、404、移动端抽屉
 
@@ -29,7 +29,7 @@ npm run dev
 
 打开 <http://127.0.0.1:4321>。
 
-Windows 下也可以双击 `start.bat`：首次会自动安装依赖，然后启动本地服务并打开浏览器。
+Linux / macOS 下也可以运行 `./start.sh`：首次会自动安装依赖，然后启动本地服务并尝试打开浏览器。
 
 > 项目的 `.npmrc` 固定了 `legacy-peer-deps`、镜像 registry 和 `replace-registry-host`，避免 npm 12 因跨域名 tarball 报 `EALLOWREMOTE`。如果你的网络环境不同，改 `.npmrc` 里的 `registry` 即可。
 

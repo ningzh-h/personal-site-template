@@ -135,11 +135,11 @@ your-domain.com
 
 ## 6. 本地模拟「部署在子路径」
 
-在 Windows PowerShell 中：
+在项目根目录运行：
 
-```powershell
-$env:BASE_PATH = '/<repo>'
-$env:SITE_URL = 'https://<username>.github.io'
+```bash
+export BASE_PATH='/<repo>'
+export SITE_URL='https://<username>.github.io'
 npm run build
 npm run check:links
 npm run preview

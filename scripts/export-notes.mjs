@@ -21,7 +21,7 @@ const outRoot = join(root, 'exports');
 const pdfRoot = join(outRoot, 'notes-pdf');
 const astroBin = join(root, 'node_modules', 'astro', 'bin', 'astro.mjs');
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const channel = process.env.PW_CHANNEL ?? 'msedge';
+const channel = process.env.PW_CHANNEL;
 const port = 4323;
 const argUrl = process.argv.find((arg) => arg.startsWith('http'));
 let baseUrl = (argUrl ?? `http://127.0.0.1:${port}`).replace(/\/$/, '');
@@ -95,7 +95,7 @@ try {
   }
 
   await mkdir(pdfRoot, { recursive: true });
-  const browser = await chromium.launch({ channel });
+  const browser = await chromium.launch(channel ? { channel } : {});
   const page = await browser.newPage({ viewport: { width: 1100, height: 1600 }, locale: 'zh-CN' });
   const zip = new JSZip();
 

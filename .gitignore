@@ -12,9 +12,6 @@ blob-report/
 # 笔记导出产物
 exports/
 
-# 本地生成的 Windows 启动器
-*.exe
-
 # 环境与编辑器
 .env
 .env.*

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 用系统 Edge 给本地站点截图，输出到 docs/screenshots/。
+ * 用 Playwright 的 Chromium 给本地站点截图，输出到 docs/screenshots/。
  * 前置：先跑 npm run dev（默认 4321 端口）。
  *
  * 用法：node scripts/screenshots.mjs [http://127.0.0.1:4321]
@@ -13,9 +13,9 @@ const baseUrl = (process.argv[2] ?? 'http://127.0.0.1:4321').replace(/\/$/, '');
 const outDir = resolve('docs/screenshots');
 mkdirSync(outDir, { recursive: true });
 
-const channel = process.env.PW_CHANNEL ?? 'msedge';
+const channel = process.env.PW_CHANNEL;
 
-const browser = await chromium.launch({ channel });
+const browser = await chromium.launch(channel ? { channel } : {});
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1000 },
   deviceScaleFactor: 1,

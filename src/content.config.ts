@@ -79,6 +79,15 @@ const pages = defineCollection({
     description: z.string().default(''),
     status: z.string().default(''),
     avatar: z.string().optional(),
+    photos: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string().default(''),
+          caption: z.string().optional(),
+        }),
+      )
+      .default([]),
     sections: z
       .array(z.enum(['stats', 'notes', 'posts', 'cards', 'shelf']))
       .default(['stats', 'notes', 'posts', 'cards', 'shelf']),
