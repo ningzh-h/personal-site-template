@@ -108,13 +108,22 @@ tests/e2e/                # Playwright 冒烟测试
 
 > Playwright 相关命令（`test:e2e`、PDF 导出、截图）默认使用自带的 Chromium，首次运行前执行 `npx playwright install chromium`；也可以用 `PLAYWRIGHT_CHANNEL` / `PW_CHANNEL` 指定系统浏览器。
 
-## 部署到 GitHub Pages
+## 部署到 GitHub Pages（可选）
 
-仓库里已经包含 `.github/workflows/deploy.yml`：
+模板仓库本身不启用 Pages，也不会自动部署。需要时按下面步骤安装示例工作流：
 
-1. 推送到 GitHub；
-2. Settings → Pages → Source 选择 **GitHub Actions**；
-3. 每次 push 到 `main` 自动构建发布。
+1. Settings → Pages → Source 选择 **GitHub Actions**；
+2. 复制示例工作流并推送：
+
+```bash
+mkdir -p .github/workflows
+cp docs/examples/deploy-pages.yml .github/workflows/deploy.yml
+git add .github/workflows/deploy.yml
+git commit -m "ci: 启用 GitHub Pages 部署"
+git push
+```
+
+3. 之后每次 push 到 `main` 自动构建发布。
 
 项目站点使用 `/<仓库名>/` 作为 base，用户站点 `<用户名>.github.io` 使用 `/`，工作流会自动判断。详细步骤见 [部署指南](docs/部署指南-GitHub-Pages.md)。
 

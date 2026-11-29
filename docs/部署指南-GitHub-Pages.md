@@ -1,6 +1,6 @@
 # 部署指南：GitHub Pages
 
-> 仓库里已经包含完整的工作流；推送到 GitHub 后按下面的步骤开启 Pages 即可。
+> 模板仓库本身**不启用** GitHub Pages，也不包含会自动运行的工作流。需要部署时，按下面的步骤开启 Pages，再把 `docs/examples/deploy-pages.yml` 复制成正式工作流。
 
 ---
 
@@ -18,7 +18,7 @@
 - `SITE_URL`：站点源地址，例如 `https://<username>.github.io`
 - `BASE_PATH`：子路径，例如 `/<repo>`；用户站点写 `/`
 
-`.github/workflows/deploy.yml` 会根据仓库名自动判断，不需要手改。
+示例工作流 `docs/examples/deploy-pages.yml` 会根据仓库名自动判断，不需要手改。
 
 ### 0.2 免费额度与可见性
 
@@ -65,19 +65,31 @@ git push -u origin main
 
 ---
 
-## 3. 开启 GitHub Pages
+## 3. 开启 GitHub Pages 并安装工作流
+
+模板仓库默认不会部署 Pages。示例工作流放在 `docs/examples/deploy-pages.yml`，需要时再复制到 `.github/workflows/deploy.yml`。
 
 1. 打开仓库 **Settings → Pages**；
 2. 在 **Build and deployment → Source** 选择 **GitHub Actions**；
-3. 回到 **Actions** 标签，等待 `Deploy to GitHub Pages` 工作流完成；
-4. 完成后页面顶部会显示站点地址，通常是：
+3. 在本地安装示例工作流并推送：
+
+```bash
+mkdir -p .github/workflows
+cp docs/examples/deploy-pages.yml .github/workflows/deploy.yml
+git add .github/workflows/deploy.yml
+git commit -m "ci: 启用 GitHub Pages 部署"
+git push
+```
+
+4. 回到 **Actions** 标签，等待 `Deploy to GitHub Pages` 工作流完成；
+5. 完成后页面顶部会显示站点地址，通常是：
    `https://<username>.github.io/<repo>/`
 
-第一次部署可能需要 1–10 分钟。之后每次 push 到 `main` 都会自动重新构建。
+先开启 Pages 再推送工作流，可以避免第一次运行因 Pages 未开启而失败。第一次部署可能需要 1–10 分钟。之后每次 push 到 `main` 都会自动重新构建。
 
 ### 3.1 工作流做了什么
 
-`.github/workflows/deploy.yml`：
+示例工作流 `docs/examples/deploy-pages.yml`：
 
 1. `npm ci` 安装依赖；
 2. 计算 `BASE_PATH` 与 `SITE_URL`；
@@ -195,7 +207,7 @@ git commit -m "post: 新文章标题"
 git push
 ```
 
-推送后 GitHub Actions 会自动构建并发布，通常 1–3 分钟。
+安装过部署工作流后，推送会自动构建并发布，通常 1–3 分钟。
 
 建议：
 
@@ -226,6 +238,7 @@ git push
 
 - Settings → Pages → Source 是否选了 **GitHub Actions**；
 - 仓库是否是 public（Free 账户）；
+- 是否已把 `docs/examples/deploy-pages.yml` 复制为 `.github/workflows/deploy.yml`；
 - Actions 是否成功完成（不是黄色/红色）；
 - 等待几分钟，Pages 有缓存。
 

@@ -1,3 +1,5 @@
+# 示例工作流：需要部署到 GitHub Pages 时，把本文件复制到 .github/workflows/deploy.yml。
+# 模板仓库本身不启用 Pages，所以放在 docs/examples/ 下，不会自动运行。
 name: Deploy to GitHub Pages
 
 on:
