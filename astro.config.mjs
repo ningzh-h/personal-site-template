@@ -9,6 +9,7 @@ import { visit } from 'unist-util-visit';
 import rehypeInlineMarkers from './src/plugins/rehype-inline-markers.mjs';
 import remarkRelativeLinks from './src/plugins/remark-relative-links.mjs';
 import remarkToggle from './src/plugins/remark-toggle.mjs';
+import remarkNoIndent from './src/plugins/remark-no-indent.mjs';
 
 /**
  * 部署环境变量：
@@ -95,6 +96,7 @@ export default defineConfig({
       remarkPlugins: [
         remarkDirective,
         remarkToggle,
+        remarkNoIndent,
         remarkRelativeLinks,
         remarkMath,
         remarkStripToc,

@@ -44,6 +44,27 @@
   margin: 1.05em 0;
 }
 
+/* 首行缩进：只给正文容器加 .prose-indent，Markdown 源文件不写缩进字符。
+   两个中文字宽 = 2em（1em 约等于一个全角字）。 */
+.prose-indent p {
+  text-indent: 2em;
+}
+
+/* 以下情况不缩进：列表续段、图片独占的段落、只有公式的段落、:::noindent 包裹的内容。
+   单行写法的 $$ 公式会被解析成段落里的 span.katex，所以这里用 :has 判断“整段只有公式”。 */
+.prose-indent li p,
+.prose-indent .no-indent p,
+.prose-indent p:has(> img:only-child),
+.prose-indent p:has(> .katex-display:only-child),
+.prose-indent p:has(> span.katex:only-child) {
+  text-indent: 0;
+}
+
+/* 独立的公式段落居中显示，缩进会让它明显偏左。 */
+.prose-indent p:has(> span.katex:only-child) {
+  text-align: center;
+}
+
 .prose a {
   color: var(--accent);
   text-decoration: underline;
